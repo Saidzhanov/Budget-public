@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Budget</title>
+  <link rel="stylesheet" href="/budget.css">
+  <script src="/shell.js" defer></script>
+  <script src="/format.js" defer></script>
+  <script src="/budget.js" defer></script>
+</head>
+<body>
+  <!-- APP_NAV -->
+  <main>
+    <a href="/" class="message-link" data-text="back">Back to Budget</a>
+    <div class="heading"><h1 data-text="title">Prepare Monthly Budget</h1>
+      <label><span data-text="date">Posting date</span><input id="date" type="date" required></label></div>
+    <p id="message" role="status"></p>
+    <section id="plan" hidden>
+      <details class="card gross"><summary><span data-text="available">Available to allocate</span> <strong id="available"></strong></summary>
+        <dl><dt data-text="carriedGross">Already on Gross</dt><dd id="carried-gross"></dd>
+          <dt data-text="income">Income to collect</dt><dd id="income"></dd></dl></details>
+      <button id="fill" class="secondary" type="button" data-text="fill">Use suggested amounts</button>
+      <div id="lines"></div>
+    </section>
+  </main>
+  <footer id="toolbar" hidden>
+    <div class="toolbar-inner">
+      <div class="remaining" role="status"><span id="remaining-label"></span><strong id="remaining"></strong></div>
+      <button id="confirm" type="button" disabled data-text="confirm">Confirm allocation</button>
+    </div>
+  </footer>
+</body>
+</html>

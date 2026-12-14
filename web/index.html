@@ -1,0 +1,23 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Budget</title>
+  <link rel="stylesheet" href="/budget.css">
+  <script src="/shell.js" defer></script>
+  <script src="/format.js" defer></script>
+  <script src="/budget-overview.js" defer></script>
+</head>
+<body>
+  <!-- APP_NAV -->
+  <main>
+    <div class="heading balance-heading">
+      <h1 data-text="title">Budget</h1>
+      <label class="balance-date"><span data-text="date">Balances on</span><input id="budget-date" type="date" required></label>
+    </div>
+    <p id="budget-status" role="status"></p>
+    <div id="budget-categories"></div>
+  </main>
+</body>
+</html>

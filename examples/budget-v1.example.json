@@ -1,0 +1,36 @@
+{
+  "format": "budget.archive",
+  "version": 1,
+  "data": {
+    "accounts": [
+      {"id": "cash", "name": "Example · Sparrow wallet", "kind": "wallet"},
+      {"id": "food", "name": "Example · Picnic basket", "kind": "budget"},
+      {"id": "gross", "name": "Example · Allocation clearing", "kind": "gross"},
+      {"id": "wages", "name": "Example · Maple Workshop income", "kind": "income"}
+    ],
+    "entries": [
+      {"id": "example-income", "booked_on": "2026-01-05", "kind": "income", "memo": "Example · Fictional Maple Workshop payment"},
+      {"id": "example-expense", "booked_on": "2026-01-06", "kind": "expense", "memo": "Example · Fictional picnic supplies"}
+    ],
+    "postings": [
+      {"entry_id": "example-income", "line": 1, "account_id": "wages", "cad_minor": -10000, "currency": null, "currency_minor": null},
+      {"entry_id": "example-income", "line": 2, "account_id": "cash", "cad_minor": 10000, "currency": "CAD", "currency_minor": 10000},
+      {"entry_id": "example-expense", "line": 1, "account_id": "cash", "cad_minor": -1500, "currency": "CAD", "currency_minor": -1500},
+      {"entry_id": "example-expense", "line": 2, "account_id": "food", "cad_minor": 1500, "currency": null, "currency_minor": null}
+    ],
+    "account_preferences": [
+      {"account": "cash", "hidden": false, "currencies": ["CAD"]}
+    ],
+    "budget_targets": [
+      {"account": "food", "kind": "budget", "norm": 5000}
+    ],
+    "budget_batches": [],
+    "budget_batch_entries": [],
+    "expense_fx": [],
+    "movement_requests": [],
+    "entry_sources": [
+      {"entry_id": "example-income", "source": "example-import.csv", "row": 2, "source_id": null},
+      {"entry_id": "example-expense", "source": "example-import.csv", "row": 3, "source_id": null}
+    ]
+  }
+}

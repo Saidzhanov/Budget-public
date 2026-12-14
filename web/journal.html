@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Budget · Journal</title>
+  <link rel="stylesheet" href="/budget.css">
+  <script src="/shell.js" defer></script>
+  <script src="/format.js" defer></script>
+  <script src="/journal.js" defer></script>
+</head>
+<body>
+  <!-- APP_NAV -->
+  <main class="journal">
+    <a id="purge-back" href="/settings?section=data" class="message-link menu-back" data-text="purgeBack" hidden>Back to Data</a>
+    <h1 data-text="journalTab">Journal</h1>
+    <p id="purge-info" class="meta" data-text="purgeInfo" hidden></p>
+    <a id="purge-backup" href="/download/pre-delete" class="message-link" data-text="purgeBackup" hidden></a>
+    <p id="purge-status" role="status" hidden></p>
+    <div class="sticky-filters journal-controls">
+    <details class="filter-panel journal-filter-panel">
+      <summary data-text="filters">Filters</summary>
+      <form method="get" action="/journal" class="journal-filters">
+        <input id="journal-mode" name="mode" type="hidden" value="purge" disabled>
+        <label><span data-text="search">Search account, type or note</span><input name="q" type="search" maxlength="100"></label>
+        <label><span data-text="month">Month</span><input name="month" type="month"></label>
+        <label><span data-text="account">Account</span><select name="account"></select></label>
+        <label><span data-text="kind">Type</span><select name="kind"></select></label>
+        <label><span data-text="from">From</span><input name="from" type="date"></label>
+        <label><span data-text="to">To</span><input name="to" type="date"></label>
+        <button type="submit" data-text="filter">Filter</button>
+        <a id="journal-reset" href="/journal" class="message-link" data-text="reset">Clear</a>
+      </form>
+    </details>
+    <div id="purge-selection" class="purge-selection" hidden>
+      <button id="purge-cancel-selection" class="secondary" type="button" data-text="purgeCancel"></button>
+      <button id="purge-selected" type="button" data-text="purgeSelected" disabled></button>
+    </div>
+    </div>
+    <p id="journal-status" role="status"></p>
+    <div id="journal-list"></div>
+    <div id="journal-sentinel" class="expense-actions">
+      <button id="journal-more" class="secondary" type="button" data-text="next" hidden>Load 25 more</button>
+    </div>
+  </main>
+  <dialog id="purge-confirm" class="card purge-confirm" aria-labelledby="purge-confirm-title">
+    <form method="dialog">
+      <h2 id="purge-confirm-title" data-text="purgeTitle"></h2>
+      <p data-text="purgeWarning"></p>
+      <p id="purge-confirm-count" class="meta"></p>
+      <ul id="purge-confirm-list"></ul>
+      <p id="purge-confirm-dependencies" class="meta deficit" role="status" data-text="purgeDependencies" hidden></p>
+      <div class="expense-actions">
+        <button id="purge-cancel" class="secondary" value="cancel" data-text="purgeCancel" autofocus></button>
+        <button id="purge-confirm-action" value="confirm" data-text="purgeConfirm"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

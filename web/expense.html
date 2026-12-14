@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Budget · New Expense</title>
+  <link rel="stylesheet" href="/budget.css">
+  <script src="/shell.js" defer></script>
+  <script src="/format.js" defer></script>
+  <script src="/templates.js" defer></script>
+  <script src="/expense.js" defer></script>
+</head>
+<body>
+  <!-- APP_NAV -->
+  <main class="expense">
+    <h1 data-text="title">New Expense</h1>
+    <div class="expense-actions standalone-switch">
+      <a class="message-link" href="/expense" data-text="switchExpense">Expense</a>
+      <a class="message-link" href="/expense?kind=income" data-text="switchIncome">Income</a>
+      <a class="message-link" href="/movement" data-text="switchMove">Transfer, exchange or debt</a>
+    </div>
+    <p id="expense-status" role="status"></p>
+    <form id="expense" hidden>
+      <fieldset class="card expense-fields">
+        <label><span data-text="account">Payment account</span><select name="account" required></select></label>
+        <label><span data-text="currency">Currency</span><select name="currency" required></select></label>
+        <label><span data-text="amount">Amount</span><input name="amount" inputmode="decimal" placeholder="0.00" required></label>
+        <label id="expense-mode" hidden><span data-text="conversion">Conversion</span>
+          <select name="mode"><option value="cad" data-text="equivalent">Equivalent in book currency</option><option value="rate" data-text="rate">Exchange rate</option></select>
+        </label>
+        <div id="expense-rate" class="rate-fields" hidden>
+          <label><span data-text="rateUnits">Book currency per 1 unit of foreign currency</span><input name="rate" inputmode="decimal" placeholder="0.0000"></label>
+          <button id="auto-rate" class="secondary" type="button" data-text="auto">Use reference rate</button>
+          <p id="rate-status" class="meta" role="status"></p>
+        </div>
+        <label id="expense-equivalent" hidden><span data-text="equivalent">Equivalent in book currency</span><input name="cad" inputmode="decimal" placeholder="0.00"></label>
+        <label id="single-category"><span data-text="category">Budget category</span><select name="category" required></select></label>
+        <label id="split-toggle" class="check-line"><input type="checkbox" name="split"><span data-text="split">Split across categories</span></label>
+        <section id="split-fields" hidden>
+          <div id="split-rows"></div>
+          <button id="add-split" type="button" class="secondary" data-text="addSplit">Add category</button>
+          <p id="split-remaining" role="status"></p>
+        </section>
+        <label id="template-name-field" hidden><span data-text="templateName">Template name</span><input name="template_name" maxlength="80"></label>
+        <label><span data-text="date">Posting date</span><input name="booked_on" type="date" required></label>
+        <label><span data-text="memo">Note (optional)</span><input name="memo" maxlength="500"></label>
+        <button id="save-expense" type="submit" data-text="save">Save expense</button>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>

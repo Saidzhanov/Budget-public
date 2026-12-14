@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Budget · New movement</title>
+  <link rel="stylesheet" href="/budget.css">
+  <script src="/shell.js" defer></script>
+  <script src="/format.js" defer></script>
+  <script src="/templates.js" defer></script>
+  <script src="/movement.js" defer></script>
+</head>
+<body>
+  <!-- APP_NAV -->
+  <main class="expense">
+    <h1 data-text="title">Transfer, exchange or debt</h1>
+    <p id="movement-status" role="status"></p>
+    <form id="movement">
+      <fieldset class="card expense-fields">
+        <label><span data-text="kind">Operation</span><select name="kind">
+          <option value="transfer" data-text="transfer">Transfer</option>
+          <option value="exchange" data-text="exchange">Exchange</option>
+          <option value="give debt" data-text="lend">Lend money</option>
+          <option value="collect debt" data-text="collect">Collect debt</option>
+          <option value="take on debt" data-text="borrow">Borrow money</option>
+          <option value="return debt" data-text="repay">Repay debt</option>
+        </select></label>
+        <label><span data-text="from">From account</span><select name="sender" required></select></label>
+        <label><span data-text="to">To account</span><select name="recipient" required></select></label>
+        <label><span data-text="currency">Currency sent</span><select name="currency" required></select></label>
+        <label><span data-text="amount">Amount sent</span><input name="amount" inputmode="decimal" required></label>
+        <label id="received-currency" hidden><span data-text="receivedCurrency">Currency received</span><select name="received_currency"></select></label>
+        <label id="received-amount" hidden><span data-text="received">Amount received</span><input name="received" inputmode="decimal"></label>
+        <label id="movement-cad" hidden><span data-text="cad">Equivalent in book currency</span><input name="cad" inputmode="decimal"></label>
+        <label id="template-name-field" hidden><span data-text="templateName">Template name</span><input name="template_name" maxlength="80"></label>
+        <label><span data-text="date">Posting date</span><input name="booked_on" type="date" required></label>
+        <label><span data-text="memo">Note (optional)</span><input name="memo" maxlength="500"></label>
+        <button type="submit" data-text="save">Save operation</button>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>

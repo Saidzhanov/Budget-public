@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Budget · Menu</title>
+  <link rel="stylesheet" href="/budget.css">
+  <script src="/shell.js" defer></script>
+  <script src="/format.js" defer></script>
+  <script src="/settings.js" defer></script>
+</head>
+<body>
+  <!-- APP_NAV -->
+  <main class="settings">
+    <a href="/settings" class="message-link menu-back" id="settings-back" data-text="backToMenu" hidden>Back to Menu</a>
+    <h1 id="settings-heading" data-text="menuTitle">Menu</h1>
+    <ul class="account-list menu-links" id="settings-directory">
+      <li><a class="card message-link" href="/settings?section=accounts" data-text="settingsTab">Accounts</a></li>
+      <li><a class="card message-link" href="/settings?section=currencies" data-text="currencyDirectory">Currencies</a></li>
+      <li><a class="card message-link" href="/templates" data-text="templates">Templates</a></li>
+      <li><a class="card message-link" href="/settings?section=norms" data-text="norms">Budget targets</a></li>
+      <li><a class="card message-link" href="/reports" data-text="reportsTab">Reports</a></li>
+      <li><a class="card message-link" href="/settings?section=language" data-text="language">Language</a></li>
+      <li><a class="card message-link" href="/settings?section=data" data-text="data">Data</a></li>
+    </ul>
+    <details id="directory-filters" class="filter-panel sticky-filters" hidden>
+      <summary data-text="filters">Filters</summary>
+      <div class="directory-filters">
+        <label><span data-text="filterName">Search by name</span><input id="directory-search" type="search"></label>
+        <label><span data-text="type">Account type</span><select id="directory-kind"></select></label>
+      </div>
+    </details>
+    <p id="directory-empty" class="meta" data-text="noMatchingAccounts" hidden></p>
+    <section class="settings-section" data-section="accounts" data-title="settingsTab" hidden>
+    <button id="account-add" class="secondary" type="button" aria-controls="account-form" aria-expanded="false" data-text="add">Add account</button>
+    <p id="settings-status" role="status"></p>
+    <div id="account-create">
+    <form id="account-form" hidden>
+      <fieldset class="card expense-fields">
+        <label><span data-text="name">Account name</span><input name="name" maxlength="80" required></label>
+        <label><span data-text="type">Account type</span><select name="kind">
+          <option value="wallet" data-text="wallet">Wallet or bank account</option>
+          <option value="payable" data-text="payable">Credit card or payable</option>
+          <option value="receivable" data-text="receivable">Receivable</option>
+          <option value="income" data-text="income">Income category</option>
+          <option value="budget" data-text="budget">Expense category</option>
+          <option value="reserve" data-text="reserve">Reserve</option>
+        </select></label>
+        <label id="hide-field" class="check-line" hidden><input type="checkbox" name="hidden"><span data-text="hide">Hide from new entries</span></label>
+        <div id="account-currencies" hidden><strong data-text="currencies">Currencies for new entries</strong><div id="currency-checks"></div></div>
+        <div class="expense-actions">
+          <button id="account-save" type="submit" data-text="add">Add account</button>
+          <button id="account-cancel" class="secondary" type="button" data-text="cancel">Cancel</button>
+        </div>
+      </fieldset>
+    </form>
+    </div>
+    <ul id="account-list" class="account-list"></ul>
+    </section>
+    <section class="settings-section" data-section="currencies" data-title="currencyDirectory" hidden>
+    <div class="currency-toolbar">
+      <button id="currency-add" class="secondary" type="button" aria-controls="currency-form" aria-expanded="false" data-text="currencyAdd">Add currency</button>
+      <button id="book-currency-edit" class="secondary" type="button" data-text="changeBookCurrency">Change book currency</button>
+    </div>
+    <p id="book-currency-locked" class="meta" data-text="bookCurrencyLocked" hidden></p>
+    <form id="currency-form" class="card expense-fields" hidden>
+      <label><span data-text="currencyCode">Three-letter code</span><input name="code" maxlength="3" pattern="[A-Za-z]{3}" required></label>
+      <label><span data-text="currencyDigits">Decimal places</span><input name="digits" value="2" type="number" min="0" max="6" required></label>
+      <div class="expense-actions"><button data-text="currencyAdd">Add currency</button>
+      <button class="secondary" type="button" data-close-form data-text="cancel">Cancel</button></div>
+    </form>
+    <p id="currency-status" role="status"></p>
+    <ul id="currency-directory" class="account-list"></ul>
+    </section>
+    <section class="settings-section" data-section="norms" data-title="norms" hidden>
+    <p class="meta" data-text="normHelp">Monthly targets for expense categories and reserves.</p>
+    <ul id="norm-list" class="account-list"></ul>
+    </section>
+    <section class="card settings-section" data-section="language" data-title="language" hidden>
+      <select id="language" aria-labelledby="settings-heading">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+    </section>
+    <section class="settings-section data-section" data-section="data" data-title="data" hidden>
+      <h2 data-text="dataExports">Exports and backups</h2>
+      <div class="card data-list">
+        <div class="data-row">
+          <p data-text="csvDescription"></p>
+          <a href="/download/journal.csv" class="secondary data-action" data-text="csv">Download journal CSV</a>
+        </div>
+        <div class="data-row">
+          <p data-text="archiveDescription"></p>
+          <a href="/download/archive" class="secondary data-action" data-text="archive">Export Budget archive</a>
+        </div>
+        <div class="data-row">
+          <p data-text="backupDescription"></p>
+          <a href="/download/backup" class="secondary data-action" data-text="backup">Download SQLite backup</a>
+        </div>
+        <div class="data-row">
+          <p data-text="previousBackupDescription"></p>
+          <a href="/download/pre-restore" class="secondary data-action" data-text="previousBackup" id="previous-backup" hidden>Download pre-restore backup</a>
+        </div>
+        <div class="data-row">
+          <p data-text="preResetDescription"></p>
+          <a href="/download/pre-reset" class="secondary data-action" data-text="preResetBackup" id="pre-reset-backup" hidden></a>
+        </div>
+      </div>
+      <h2 data-text="dataManagement">Restore and reset</h2>
+      <div class="card data-list">
+        <form id="restore-form">
+          <div class="data-row">
+            <p data-text="restoreDescription"></p>
+            <button class="data-action" data-text="restoreAction" type="submit">Restore backup</button>
+          </div>
+          <label><span data-text="restoreFile">Budget archive or SQLite backup</span>
+            <input name="backupFile" type="file" accept=".json,.sqlite3,.sqlite,.db" required>
+          </label>
+          <p id="restore-status" role="status"></p>
+        </form>
+        <div class="data-row">
+          <p data-text="resetDescription"></p>
+          <button id="reset-budget" class="secondary data-action data-danger" type="button" data-text="resetBudget">Reset entire budget</button>
+        </div>
+      </div>
+      <h2 data-text="dataDeletion">Transaction deletion</h2>
+      <div class="card data-list">
+        <div class="data-row">
+          <p data-text="purgeDescription"></p>
+          <a href="/journal?mode=purge" class="secondary data-action data-danger" data-text="purge">Delete transaction from database</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="book-currency-dialog" class="card" aria-labelledby="book-currency-title">
+    <form id="book-currency-form" class="expense-fields">
+      <h2 id="book-currency-title"></h2>
+      <p id="book-currency-note" class="meta"></p>
+      <label><span data-text="currencyCode">Three-letter code</span>
+        <input name="code" list="book-currency-codes" maxlength="3" pattern="[A-Za-z]{3}" required>
+      </label>
+      <datalist id="book-currency-codes"></datalist>
+      <label><span data-text="currencyDigits">Decimal places</span>
+        <input name="digits" value="2" type="number" min="0" max="6" required>
+      </label>
+      <label id="reset-confirmation" class="check-line" hidden>
+        <input name="confirmReset" type="checkbox"><span data-text="confirmReset"></span>
+      </label>
+      <div class="expense-actions">
+        <button type="button" id="book-currency-cancel" class="secondary" data-text="cancel"></button>
+        <button type="submit" id="book-currency-save"></button>
+      </div>
+      <p id="book-currency-status" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
